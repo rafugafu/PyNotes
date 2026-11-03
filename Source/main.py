@@ -252,13 +252,22 @@ if state.options["plugin-install"]:
     print("downloading plugin...", end="")
     try:
         plgn = urllib.request.urlopen(
-            f'https://raw.githubusercontent.com/rafugafu/PyNotes/main/Plugins/{state.options["plugin-install"].replace(" ", "%20")}.zip'
+            f"https://raw.githubusercontent.com/rafugafu/PyNotes/main/Plugins/{state.options['plugin-install'].replace(' ', '%20')}.zip"
         ).read()
     except Exception as error:
         error = str(error)
         print(f"\nerror in downloading plugin: {error}")
         exit(1)
     print(" done")
+    if os.path.isdir(f"{homedir}/.local/share/PyNotes/add-ons/{state.options['plugin-install']}"):
+        print("found existing plugin; removing...", end="")
+        try:
+            shutil.rmtree(f"{homedir}/.local/share/PyNotes/add-ons/{state.options['plugin-install']}")
+        except Exception as error:
+            error = str(error)
+            print(f"\nerror in removing existing plugin: {error}")
+            exit(1)
+        print(" done")
     print("extracting plugin...", end="")
     try:
         archive = io.BytesIO(plgn)
