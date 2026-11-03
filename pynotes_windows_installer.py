@@ -80,7 +80,7 @@ else:
     pbar.grid(column=0, row=1, padx=10, pady=10, sticky="ew")
     status = ttk.Label(master=root, text="Waiting...")
     status.grid(column=0, row=2, padx=10, pady=10, sticky="ew")
-    ttk.Label(master=root, text="Version number (1.4.1 and onwards):").grid(
+    ttk.Label(master=root, text="Version number (2.1 and onwards):").grid(
         column=0, row=3, padx=10, pady=10, sticky="ew"
     )
     versionno = tk.StringVar()
