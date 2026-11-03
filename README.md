@@ -52,7 +52,7 @@ Links: [GitHub](https://github.com/rafugafu/pynotes), [Codeberg](https://codeber
 For Windows, download Python from [here](https://www.python.org/downloads/windows/).  
 Click [here](pynotes_debian_installer.sh) to download the Debian installer script, [here](pynotes_rpm_installer.sh) for the RPM installer script, and [here](pynotes_windows_installer.py) for the Windows Installer.  
 **Note:** The installation scripts only work for PyNotes versions more than v2.1.  
-For PyNotes version v1.8 and above, you might also have to manually download the Cairo C library. For Linux, install these packages: `python3-tk, python3-venv, zenity, libcairo2-dev, python3-dev, libffi-dev, pkg-config` (names may vary for your distribution). The `.deb` and `.rpm` packages also contain all the dependencies. For Windows, follow [this](https://www.gtk.org/docs/installations/windows).  
+For PyNotes version v1.8 and above, you might also have to manually download the Cairo C library. For Linux, install these packages: `python3-tk, python3-venv, libcairo2-dev, python3-dev, libffi-dev, pkg-config` (names may vary for your distribution). The `.deb` and `.rpm` packages also contain all the dependencies. For Windows, follow [this](https://www.gtk.org/docs/installations/windows).  
 System: Linux or Windows with Python 3.10 or above.  
 ## Sourceforge  
 Download from [Sourceforge](https://sourceforge.net/projects/pynotespython/).  
