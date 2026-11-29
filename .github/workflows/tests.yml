@@ -23,12 +23,12 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-tk xvfb libcairo2-dev pkg-config fontconfig fonts-dejavu-core libportaudio2 libespeak1
+          sudo apt-get install -y python3-tk xvfb libcairo2-dev pkg-config fontconfig fonts-dejavu-core libespeak1
 
       - name: Install Python packages
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest pillow numpy sympy matplotlib cairosvg ziamath pdfplumber tika watchdog SpeechRecognition pyttsx3 sounddevice
+          python -m pip install pytest pillow numpy sympy matplotlib cairosvg ziamath pdfplumber tika watchdog SpeechRecognition pyttsx3
 
       - name: Run tests without a display
         run: python -m pytest -m "not display" --ignore=tests/canvastk_tests

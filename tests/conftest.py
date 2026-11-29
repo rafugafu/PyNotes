@@ -15,7 +15,6 @@ _OPTIONAL_PACKAGE_STAND_INS = {
     "tika": ("parser",),
     "pdfplumber": (),
     "pyttsx3": (),
-    "sounddevice": (),
     "speech_recognition": (),
     "watchdog": ("observers", "events"),
 }
@@ -43,6 +42,11 @@ def _install_optional_package_stand_ins():
 
 
 _install_optional_package_stand_ins()
+
+# sounddevice always gets a stand-in, installed or not: importing it starts
+# PortAudio, which fails where there is no sound server (as in the CI), and no
+# test uses a sound device.
+sys.modules["sounddevice"] = MagicMock(name="sounddevice")
 
 import state
 
