@@ -265,7 +265,7 @@ Enter to close search""",
     )
     f.grid(column=1, row=1, padx=10, pady=10, sticky="ew")
     ctk.Label(tft, text="Colours:").grid(column=0, row=2, padx=10, pady=10)
-    colours = ctk.Textbox(tft, font=monospace, wrap="word", height=5)
+    colours = ctk.Textbox(tft, font=(monospace, 12), wrap="word", height=5)
     colours.insert(
         "end",
         str(state.theme)[:-1][1:].replace("state.defs[2]", "orgfont"),

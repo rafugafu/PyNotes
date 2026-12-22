@@ -61,7 +61,10 @@ state.options, state.files_to_open = argparse(
 # The changelog shown by --changes / the "What's new" menu item.
 changelist = [
     # 1.
-    "Fixed some bugs.",
+    "Fixed all plugin HMode dropdown options switching only to "
+    "the HMode of the last loaded plugin.",
+    # 2.
+    "Fixed huge font sizes on some devices caused by a Tk bug on some versions.",
 ]
 state.changestr = ""
 for i in range(len(changelist) - 1):
@@ -603,7 +606,7 @@ for hmode in state.plgnhmodes:
     state.hmm.add_command(
         label=hmode,
         accelerator="Alt + X - hmode:" + hmode,
-        command=lambda: pchmode(hmode),
+        command=lambda hmode=hmode: pchmode(hmode),
     )
 
 # Edit menu of the terminal and Python shell buffers.
@@ -785,8 +788,8 @@ state.mg.add_command(label="Help", command=helpmathgod)
 # commands into the same translation table as PyCode's built-in ones so
 # they're parsed identically.
 state.wholenewwords = []
-for command in state.plgnpccmds:
-    pycode_commands[command] = state.plgnpccmds[command][1]
+for plgnpccmd in state.plgnpccmds:
+    pycode_commands[plgnpccmd] = state.plgnpccmds[plgnpccmd][1]
 state.pycode_keybindings_cdt = []
 state.pckeybindings = []
 state.pckeyactions = []

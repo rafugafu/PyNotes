@@ -2981,7 +2981,7 @@ def pc():
         command=lambda: [pcdone(codeedit.get("1.0", "end-1c")), pcwin.destroy()],
     )
     done.pack(side="bottom", fill="x", expand=True)
-    codeedit = ctk.Textbox(pcwin, scrolled=True, font=monospace, wrap="word")
+    codeedit = ctk.Textbox(pcwin, scrolled=True, font=(monospace, 12), wrap="word")
     codeedit.pack(side="left", fill="both")
     codeedit.focus_set()
     codeedit.bind("<semicolon>", lambda event: edit(codeedit, ";"))
